@@ -763,7 +763,7 @@ extension AdmobLibrary::OnResumeManager : GoogleMobileAds::FullScreenContentDele
 }
 @_hasMissingDesignatedInitializers @_Concurrency::MainActor public class PaidEventHandlerManager {
   @_Concurrency::MainActor public static let shared: AdmobLibrary::PaidEventHandlerManager
-  @_Concurrency::MainActor public func getPaidEventHandler(dataPaidEvent: GoogleMobileAds::AdValue, typeAds: AdmobLibrary::TypeAds, aoa: GoogleMobileAds::AppOpenAd? = nil, native: GoogleMobileAds::NativeAd? = nil, inter: GoogleMobileAds::InterstitialAd? = nil, banner: GoogleMobileAds::BannerView? = nil, reward: GoogleMobileAds::RewardedAd? = nil, rewardedInterstitial: GoogleMobileAds::RewardedInterstitialAd? = nil, pip: GoogleMobileAds_Private::PictureInPictureAd? = nil, adUnit: Swift::String)
+  @_Concurrency::MainActor public func getPaidEventHandler(dataPaidEvent: GoogleMobileAds::AdValue, typeAds: AdmobLibrary::TypeAds, aoa: GoogleMobileAds::AppOpenAd? = nil, native: GoogleMobileAds::NativeAd? = nil, inter: GoogleMobileAds::InterstitialAd? = nil, banner: GoogleMobileAds::BannerView? = nil, reward: GoogleMobileAds::RewardedAd? = nil, rewardedInterstitial: GoogleMobileAds::RewardedInterstitialAd? = nil, pip: GoogleMobileAds_Private::PictureInPictureAd? = nil, squeezeback: GoogleMobileAds_Private::SqueezebackAd? = nil, adUnit: Swift::String)
   @objc @_Concurrency::MainActor deinit
 }
 @objc @_inheritsConvenienceInitializers @_Concurrency::MainActor public class PictureInPictureAdManager : ObjectiveC::NSObject, GoogleMobileAds_Private::PictureInPictureAdDelegate {
@@ -897,6 +897,22 @@ extension SwiftUICore::View {
   @_Concurrency::MainActor final public func setupSolarEngine(key: Swift::String, onInitCompleted: ((Swift::Bool, Swift::Int) -> Swift::Void)? = nil)
   @objc @_Concurrency::MainActor deinit
 }
+@objc @_inheritsConvenienceInitializers @_Concurrency::MainActor public class SqueezebackAdManager : ObjectiveC::NSObject, GoogleMobileAds_Private::SqueezebackAdDelegate {
+  @_Concurrency::MainActor public var squeezebackAd: GoogleMobileAds_Private::SqueezebackAd?
+  @_Concurrency::MainActor public var isLoading: Swift::Bool
+  @_Concurrency::MainActor public var onAdDismissed: (@_Concurrency::MainActor @Sendable () -> Swift::Void)?
+  @_Concurrency::MainActor @objc override dynamic public init()
+  @_Concurrency::MainActor public func loadSqueezebackAd(adUnitID: Swift::String, onAdLoaded: (@_Concurrency::MainActor @Sendable () -> Swift::Void)? = nil, onAdFailedToLoad: (@_Concurrency::MainActor @Sendable (any Swift::Error) -> Swift::Void)? = nil, onAdDismissed: (@_Concurrency::MainActor @Sendable () -> Swift::Void)? = nil)
+  @_Concurrency::MainActor public func showSqueezebackAd(backgroundColor: UIKit::UIColor? = nil)
+  @_Concurrency::MainActor public func hideSqueezebackAd()
+  @_Concurrency::MainActor @preconcurrency @objc public func squeezebackAdDidShow(_ squeezebackAd: GoogleMobileAds_Private::SqueezebackAd)
+  @_Concurrency::MainActor @preconcurrency @objc public func squeezebackAdDidHide(_ squeezebackAd: GoogleMobileAds_Private::SqueezebackAd)
+  @_Concurrency::MainActor @preconcurrency @objc public func squeezebackAdDidFailToShow(_ squeezebackAd: GoogleMobileAds_Private::SqueezebackAd, error: any Swift::Error)
+  @_Concurrency::MainActor @preconcurrency @objc public func squeezebackAd(_ squeezebackAd: GoogleMobileAds_Private::SqueezebackAd, didRecordPaidEventWith value: GoogleMobileAds::AdValue)
+  @_Concurrency::MainActor @preconcurrency @objc public func squeezebackAdWillPresentScreen(_ squeezebackAd: GoogleMobileAds_Private::SqueezebackAd)
+  @_Concurrency::MainActor @preconcurrency @objc public func squeezebackAdDidDismissScreen(_ squeezebackAd: GoogleMobileAds_Private::SqueezebackAd)
+  @objc @_Concurrency::MainActor deinit
+}
 @_hasMissingDesignatedInitializers @_Concurrency::MainActor final public class TenjinManager {
   @_Concurrency::MainActor public static let shared: AdmobLibrary::TenjinManager
   @_Concurrency::MainActor final public func initialize(sdkKey: Swift::String)
@@ -910,6 +926,7 @@ extension SwiftUICore::View {
   case interAds
   case rewardAds
   case pipAds
+  case squeezebackAds
   @_Concurrency::MainActor public var typeNumber: SolarEngineSDK::SolarEngineAdType {
     get
   }
@@ -983,6 +1000,7 @@ extension AdmobLibrary::RewardAdController.AdmobLibrary::AlertKind : Swift::Send
 extension AdmobLibrary::RewardAdManager : Swift::Sendable {}
 extension AdmobLibrary::RewardedInterstitialAdManager : Swift::Sendable {}
 extension AdmobLibrary::SolarEngineManager : Swift::Sendable {}
+extension AdmobLibrary::SqueezebackAdManager : Swift::Sendable {}
 extension AdmobLibrary::TenjinManager : Swift::Sendable {}
 extension AdmobLibrary::TypeAds : Swift::Equatable {}
 extension AdmobLibrary::TypeAds : Swift::Hashable {}

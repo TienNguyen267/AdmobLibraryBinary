@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'AdmobLibrary'
-  s.version          = '1.1.0'
+  s.version          = '1.2.0'
   s.summary          = 'Reusable AdMob views, managers, and rating dialog for SwiftUI apps.'
   s.description      = 'Banner, native, interstitial, rewarded, and app-open ads, with Firebase Remote Config, mediation adapters, and an in-app rating dialog.'
   s.homepage         = 'https://github.com/TienNguyen267/AdmobLibraryBinary'
@@ -21,7 +21,7 @@ Pod::Spec.new do |s|
 
   s.dependency 'TenjinSDK'
   s.dependency 'SolarEngineSDKiOSInter', '~> 1.3.3'
-  s.dependency 'Google-Mobile-Ads-SDK', '~> 13.0'
+  s.dependency 'Google-Mobile-Ads-SDK', '~> 13.13'
   s.dependency 'GoogleMobileAdsMediationFacebook'
   s.dependency 'GoogleMobileAdsMediationMintegral'
   s.dependency 'GoogleMobileAdsMediationIronSource'

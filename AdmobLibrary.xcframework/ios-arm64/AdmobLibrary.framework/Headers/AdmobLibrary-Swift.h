@@ -515,6 +515,22 @@ SWIFT_CLASS("_TtC12AdmobLibrary29RewardedInterstitialAdManager")
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
+@class GADSqueezebackAd;
+@class GADAdValue;
+/// Squeezeback ad (beta, SDK >= 13.13): shrinks app content and shows a native ad around it.
+/// Portrait only. Hidden by rotation or full-screen ads. Once closed, it cannot be shown again.
+/// Keep one instance at app level (shared state), not per screen.
+SWIFT_CLASS("_TtC12AdmobLibrary20SqueezebackAdManager")
+@interface SqueezebackAdManager : NSObject <GADSqueezebackAdDelegate>
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+- (void)squeezebackAdDidShow:(GADSqueezebackAd * _Nonnull)squeezebackAd;
+- (void)squeezebackAdDidHide:(GADSqueezebackAd * _Nonnull)squeezebackAd;
+- (void)squeezebackAdDidFailToShow:(GADSqueezebackAd * _Nonnull)squeezebackAd withError:(NSError * _Nonnull)error;
+- (void)squeezebackAd:(GADSqueezebackAd * _Nonnull)squeezebackAd didRecordPaidEventWithAdValue:(GADAdValue * _Nonnull)value;
+- (void)squeezebackAdWillPresentScreen:(GADSqueezebackAd * _Nonnull)squeezebackAd;
+- (void)squeezebackAdDidDismissScreen:(GADSqueezebackAd * _Nonnull)squeezebackAd;
+@end
+
 #endif // defined(__OBJC__)
 #if __has_attribute(external_source_symbol)
 # pragma clang attribute pop
